@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On how to prepare good PowerPoint slides — by R. SHANKAR</title>
+<meta name="description" content="Choose A or B for each slide pair, then see the author's choices with reasons, the author's deck, and how to present.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-title">On how to prepare good PowerPoint slides</div>
+    <div class="brand-by">by R. SHANKAR</div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-view="home" class="tab active">Home</button>
+    <button data-view="choose" class="tab">1 · Choose A or B</button>
+    <button data-view="reveal" class="tab">2 · Author’s choices</button>
+    <button data-view="present" class="tab">3 · Author’s deck</button>
+    <button data-view="howto" class="tab">4 · How to present</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <img id="homeTitleImg" alt="Title slide: ON HOW TO PREPARE GOOD POWERPOINT SLIDES, by R. SHANKAR">
+    </div>
+    <div class="attribution-box">
+      <div class="attr-title" id="homeTalkTitle"></div>
+      <div class="attr-block" id="homeByline"></div>
+    </div>
+    <div class="pass-grid" id="passGrid"></div>
+    <p class="hint">Your A/B choices are saved only in this browser, on this device. Nothing is sent anywhere. The left/right order of A and B is shuffled once per slide pair and then kept the same on this device, so the choice buttons do not favour a side. The labels A and B always mean the same slide version.</p>
+  </section>
+
+  <!-- CHOOSE -->
+  <section id="view-choose" class="view">
+    <div class="choose-head">
+      <button id="choosePrev" class="btn">← Previous</button>
+      <div class="choose-meta">
+        <div id="chooseCounter" class="counter"></div>
+        <div class="progress"><div id="chooseProgress" class="progress-bar"></div></div>
+      </div>
+      <button id="chooseNext" class="btn">Next →</button>
+    </div>
+    <div id="chooseDots" class="dots"></div>
+    <h2 id="chooseHeading" class="choose-heading"></h2>
+    <p class="hint">Look at both versions, then click the one you prefer. You can come back and change any choice.</p>
+    <div id="chooseCards" class="cards"></div>
+    <div class="choose-foot">
+      <span id="chooseCount"></span>
+      <button id="toReveal" class="btn primary">See the author’s choices →</button>
+    </div>
+  </section>
+
+  <!-- REVEAL -->
+  <section id="view-reveal" class="view">
+    <div id="revealSummary" class="summary"></div>
+    <label class="check"><input type="checkbox" id="revealFilter"> Show only slide pairs where your choice differed from the author’s</label>
+    <div id="revealList"></div>
+  </section>
+
+  <!-- PRESENT (author's assembled deck) -->
+  <section id="view-present" class="view">
+    <h2 class="section-title">The author’s deck — his chosen version of every slide, in order</h2>
+    <div id="presentShow"></div>
+  </section>
+
+  <!-- HOW TO PRESENT (Deck 4) -->
+  <section id="view-howto" class="view">
+    <h2 class="section-title">How to present</h2>
+    <div class="attribution-box slim">
+      <div class="attr-title" id="howtoTitle"></div>
+      <div class="attr-block" id="howtoByline"></div>
+    </div>
+    <div id="howtoShow"></div>
+  </section>
+</main>
+
+<footer>
+  <div id="footByline" class="attr-block foot"></div>
+  <div class="foot-row">
+    <span>Choices are stored only in this browser (localStorage). No account, no tracking, no data leaves this device.</span>
+    <button id="resetBtn" class="btn small">Reset my choices and shuffling</button>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
