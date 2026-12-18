@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ppt-guidance",
+  "account_id": "992aab34505e10004c459c3aeff14958",
   "compatibility_date": "2026-12-10",
   "routes": [
     { "pattern": "ppt.i-gymyouth.org", "custom_domain": true }

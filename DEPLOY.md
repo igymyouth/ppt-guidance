@@ -3,30 +3,34 @@
 The site is fully static (HTML/CSS/JS + PNG images, all relative paths).
 The publishable folder is `site/` (12 MB, 115 images). No build step.
 
-**Current deployment (Cloudflare, direct Wrangler):** this repo's
-`wrangler.jsonc` names the Worker `ppt-guidance`, serves the `site/` folder
-as static assets, and routes `ppt.i-gymyouth.org` as a custom domain.
-Deploy / redeploy with:
+**Current deployment (Cloudflare Worker, CI/CD via GitHub Actions):** this
+repo's `wrangler.jsonc` names the Worker `ppt-guidance`, serves the `site/`
+folder as static assets, and routes `ppt.i-gymyouth.org` as a custom domain.
+`.github/workflows/deploy.yml` runs `wrangler deploy` on every push to `main`
+that touches `site/**` or `wrangler.jsonc` (or manually via *Run workflow*).
+
+One-time secret setup: create an account-scoped API token with the
+"Edit Cloudflare Workers" template (Cloudflare dashboard → My Profile →
+API Tokens → Create Token), then add it as the `CLOUDFLARE_API_TOKEN`
+repository secret, e.g. interactive prompt from the repo root:
+
+```
+gh secret set CLOUDFLARE_API_TOKEN
+```
+
+Until that secret is set, the workflow succeeds with a warning and skips
+the deploy. Manual fallback (logged into the IGYM Cloudflare account):
 
 ```
 npx wrangler deploy
 ```
 
-(run from the repo root, logged into the IGYM Cloudflare account).
+## Option A — GitHub Pages (removed)
 
-## Option A — GitHub Pages (workflow included)
-
-This repo already contains `.github/workflows/pages.yml` (publishes `site/`)
-and `site/CNAME` (`ppt.i-gymyouth.org`).
-
-1. Push this repo to GitHub (default branch `main`).
-2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Repo **Settings → Pages → Custom domain**: `ppt.i-gymyouth.org`
-   (the CNAME file sets this too; verify DNS after the workflow runs).
-4. **DNS** at your registrar/DNS host — add:
-   - `ppt` **CNAME** → `igymyouth.github.io`
-5. Wait for the "Deploy static site to GitHub Pages" workflow to go green,
-   then open https://ppt.i-gymyouth.org
+The old `.github/workflows/pages.yml` was removed: GitHub Pages was never
+enabled on this repo, so its runs failed on every push. The live host is
+the Cloudflare Worker above. `site/CNAME` (`ppt.i-gymyouth.org`) is kept
+in case Pages is ever enabled deliberately.
 
 ## Option B — Cloudflare Pages (no workflow needed)
 
@@ -57,4 +61,5 @@ then open http://127.0.0.1:8765 (serving the `site/` folder:
 - Choices/A-B shuffling are stored only in each visitor's browser
   (localStorage). There is no backend to configure.
 - Redeploying after slide changes: re-run `python scripts/build_site.py`
-  (see `SPEC.md`), commit, push — both hosts redeploy automatically.
+  (see `SPEC.md`), commit, push — the Actions workflow deploys to
+  Cloudflare automatically.

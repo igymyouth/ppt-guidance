@@ -1,0 +1,58 @@
+name: Deploy site to Cloudflare
+
+# Deploys the static site (site/) to the ppt-guidance Worker on every push
+# to main that touches the site. Requires the CLOUDFLARE_API_TOKEN repository
+# secret (account-scoped token with Workers Scripts: Edit). Until that secret
+# is set, the job succeeds with a warning instead of failing.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "wrangler.jsonc"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Cloudflare token secret
+        id: cf-token
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$CF_TOKEN" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::CLOUDFLARE_API_TOKEN secret is not set — skipping deploy. Add it under Settings → Secrets and variables → Actions, then re-run this workflow."
+            echo "## Deploy skipped - secret missing" >> "$GITHUB_STEP_SUMMARY"
+            echo "Add the CLOUDFLARE_API_TOKEN repository secret, then re-run this workflow (Actions → Deploy site to Cloudflare → Run workflow)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Setup Node.js
+        if: steps.cf-token.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Wrangler
+        if: steps.cf-token.outputs.present == 'true'
+        run: npm install -g wrangler@4.176.0
+
+      - name: Deploy to Cloudflare Workers
+        if: steps.cf-token.outputs.present == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: wrangler deploy
