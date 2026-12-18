@@ -22,12 +22,6 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px 40px}
 .view.active{display:block}
 .hero{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#000}
 .hero img{width:100%;height:auto}
-.attribution-box{margin:18px auto 0;max-width:760px;text-align:center;border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:20px 22px}
-.attribution-box.slim{margin-top:0;margin-bottom:18px;padding:14px 18px}
-.attr-title{color:var(--cyan);font-weight:700;font-size:clamp(18px,2.6vw,26px);white-space:pre-line;margin-bottom:10px}
-.attr-and{color:var(--cyan);font-weight:700;font-size:clamp(14px,2vw,19px);letter-spacing:.08em;margin:2px 0 6px}
-#homeTalkSubtitle{margin-bottom:14px}
-#homeByline{line-height:1.35}
 .attr-block{white-space:pre-line;color:var(--yellow);font-size:14.5px}
 .attr-block.foot{max-width:820px;margin:0 auto;color:var(--muted);font-size:12.5px;text-align:center}
 .foot-credit{max-width:820px;margin:0 auto;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
@@ -46,7 +40,7 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px 40px}
 .btn.small{padding:6px 11px;font-size:13px}
 .btn:disabled{opacity:.45;cursor:default}
 /* choose */
-.choose-head{display:flex;align-items:center;gap:14px}
+.choose-head{display:flex;align-items:center;gap:14px;margin-top:18px}
 .choose-meta{flex:1}
 .counter{text-align:center;font-weight:700;color:var(--cyan)}
 .progress{height:8px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
@@ -95,8 +89,6 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
 .badge.mine{background:var(--cyan);color:#04141b}
 .choice-wrap{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
 .choice-wrap img{border-radius:12px;border:1px solid var(--line);width:100%;height:auto;background:#000}
-.reason{white-space:pre-line;background:#000;border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:10px;padding:14px 16px;color:var(--yellow);margin-top:12px;font-size:15px}
-.reason-head{color:var(--cyan);font-weight:800;margin-bottom:6px}
 .warn{border:1px solid #6b5b1e;background:#211d0d;color:#e8d992;border-radius:10px;padding:10px 14px;font-size:13.5px;margin-top:10px}
 /* slideshow */
 .section-title{margin-top:0}

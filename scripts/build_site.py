@@ -144,7 +144,7 @@ data = {
     "closing": closing,
     "deck4": deck4_list,
     "warnings": {
-        "slot16": "As labelled in the files: 16A has a dark background in every deck. 16B has a white background in Deck 2 (shown here); Deck 3's copy of 16B renders dark, but the author's note asks for it to be interpreted as the white-background slide. His reason below is shown exactly as written.",
+        "slot16": "As labelled in the files: 16A has a dark background in every deck. 16B has a white background in Deck 2 (shown here); Deck 3's copy of 16B renders dark, but the author's note asks for it to be interpreted as the white-background slide. His reason is shown on the slide exactly as written.",
         "slot15": "15B builds in four clicks in PowerPoint (title, then 'A case is made out for:', then 'Next, see if...', then the three points together); 15A has no animation. In 'Choose' (pass 1) use the Play / step controls on 15B to play the build, and in the author's deck (pass 3) the build steps appear as consecutive slides."
     },
 }

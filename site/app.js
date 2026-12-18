@@ -50,13 +50,15 @@
   });
 
   /* ---------- home ---------- */
-  document.getElementById("homeTitleImg").src = D.titleImg;
-  document.getElementById("homeTalkTitle").textContent = D.titleLines[0];
-  if (D.titleSubtitle) document.getElementById("homeTalkSubtitle").textContent = D.titleSubtitle;
-  document.getElementById("homeByline").textContent = D.titleLines[1];
+  // The title-slide image is the only title pane; its alt text carries the
+  // full on-slide wording (both titles and the complete byline).
+  var homeTitleImg = document.getElementById("homeTitleImg");
+  homeTitleImg.src = D.titleImg;
+  homeTitleImg.alt = "Title slide: " +
+    D.titleLines[0].replace(/\s*\n\s*/g, " ") + " AND " +
+    D.titleSubtitle.replace(/\s*\n\s*/g, " ") + ". " +
+    D.titleLines[1].replace(/\n+/g, " ");
   document.getElementById("footByline").textContent = D.titleLines[1].split("\n").slice(2).join("\n");
-  document.getElementById("howtoTitle").textContent = D.deck4TitleLines[0];
-  document.getElementById("howtoByline").textContent = D.deck4TitleLines[1];
 
   var passGrid = document.getElementById("passGrid");
   [
@@ -210,13 +212,11 @@
     sec.appendChild(thumbs);
 
     var cw = el("div", "choice-wrap");
-    var cim = el("img"); cim.src = slot.choiceImg; cim.alt = slot.choiceHeading + " — author's slide with reasons"; cim.loading = "lazy";
+    // Image only: the author's slide already shows heading + reasons, so no
+    // duplicate text pane below it; the reason text lives in the alt text.
+    var cim = el("img"); cim.src = slot.choiceImg; cim.loading = "lazy";
+    cim.alt = slot.choiceHeading + " — author's slide with reasons. " + slot.reason.replace(/\s*\n\s*/g, " ");
     cw.appendChild(cim);
-    var rb = el("div", "reason");
-    rb.appendChild(el("div", "reason-head", slot.choiceHeading));
-    var body = el("div"); body.textContent = slot.reason;
-    rb.appendChild(body);
-    cw.appendChild(rb);
     if (slot.num === 15) cw.appendChild(el("div", "warn", D.warnings.slot15));
     if (slot.num === 16) cw.appendChild(el("div", "warn", D.warnings.slot16));
     sec.appendChild(cw);
@@ -246,13 +246,9 @@
     });
     sec.appendChild(thumbs);
     var cw = el("div", "choice-wrap");
-    var cim = el("img"); cim.src = D.distort.choiceImg; cim.alt = D.distort.choiceHeading; cim.loading = "lazy";
+    var cim = el("img"); cim.src = D.distort.choiceImg; cim.loading = "lazy";
+    cim.alt = D.distort.choiceHeading + " — author's slide with reasons. " + D.distort.reason.replace(/\s*\n\s*/g, " ");
     cw.appendChild(cim);
-    var rb = el("div", "reason");
-    rb.appendChild(el("div", "reason-head", D.distort.choiceHeading));
-    var body = el("div"); body.textContent = D.distort.reason;
-    rb.appendChild(body);
-    cw.appendChild(rb);
     sec.appendChild(cw);
     return sec;
   }
