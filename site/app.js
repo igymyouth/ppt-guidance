@@ -52,6 +52,7 @@
   /* ---------- home ---------- */
   document.getElementById("homeTitleImg").src = D.titleImg;
   document.getElementById("homeTalkTitle").textContent = D.titleLines[0];
+  if (D.titleSubtitle) document.getElementById("homeTalkSubtitle").textContent = D.titleSubtitle;
   document.getElementById("homeByline").textContent = D.titleLines[1];
   document.getElementById("footByline").textContent = D.titleLines[1].split("\n").slice(2).join("\n");
   document.getElementById("howtoTitle").textContent = D.deck4TitleLines[0];

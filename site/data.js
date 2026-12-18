@@ -4,6 +4,7 @@ window.SITE_DATA = {
   "ON HOW TO PREPARE \nGOOD POWERPOINT SLIDES",
   "by\nR. SHANKAR\nAdviser , International Geoscience Education Organisation\nCo-Ordinator, International Earth Science Olympiad\nBenefactor Member, Karnataka Association for the Advancement of Science\nTrustee, GRAMA – An NGO for Rural Development\nChair, Exam Board & Coordination Committee for International Earth Science Olympiad (2014-2018)\nMember, IUGS Commission on Geoscience Education, Training and Technology Transfer\nFaculty Member, Department of Marine Geology, Mangalore University (1980-2017)\nForeign Secretary, Geological Society of India (2008-2016)\n\nEmail: rshankargeo@gmail.com"
  ],
+ "titleSubtitle": "ON HOW TO MAKE AN EFFECTIVE PRESENTATION",
  "deck4TitleLines": [
   "ON HOW TO MAKE AN \nEFFECTIVE PRESENTATION",
   "by\nR. SHANKAR\nAdviser , International Geoscience Education Organisation\nCo-Ordinator, International Earth Science Olympiad\nBenefactor Member, Karnataka Association for the Advancement of Science\nTrustee, GRAMA – An NGO for Rural Development\nChair, Exam Board & Coordination Committee for International Earth Science Olympiad (2014-2018)\nMember, IUGS Commission on Geoscience Education, Training and Technology Transfer\nFaculty Member, Department of Marine Geology, Mangalore University (1980-2017)\nForeign Secretary, Geological Society of India (2008-2016)\n\nEmail: rshankargeo@gmail.com"

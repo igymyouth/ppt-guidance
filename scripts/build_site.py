@@ -116,6 +116,11 @@ slots[14]["B"]["steps"] = steps15 + [slots[14]["B"]["img"]]
 
 title_img = img("deck1", 1, "title.png")
 title_texts = slide_texts(deck1, 1)
+# Subtitle added below the title on Deck 1 slide 1 (separate textbox);
+# pull it out so titleLines stays [talk title, byline] as app.js expects.
+title_subtitle = "ON HOW TO MAKE AN EFFECTIVE PRESENTATION"
+if title_subtitle in title_texts:
+    title_texts.remove(title_subtitle)
 closing = []
 for i, n in enumerate([75, 76, 77, 78], 1):
     closing.append({"img": img("deck3", n, f"closing-{i}.png"), "caption": slide_texts(deck3, n)[0][:60]})
@@ -132,6 +137,7 @@ for i in range(1, 51):
 data = {
     "titleImg": title_img,
     "titleLines": title_texts,           # [talk title, byline block] verbatim (Deck 1 slide 1)
+    "titleSubtitle": title_subtitle,     # line below the title on Deck 1 slide 1
     "deck4TitleLines": slide_texts(deck4, 1),
     "slots": slots,
     "distort": distort,
