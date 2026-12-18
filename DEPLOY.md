@@ -1,21 +1,32 @@
-# Deploying to ppt.tdivyajyotis.in
+# Deploying to ppt.i-gymyouth.org
 
 The site is fully static (HTML/CSS/JS + PNG images, all relative paths).
 The publishable folder is `site/` (12 MB, 115 images). No build step.
 
+**Current deployment (Cloudflare, direct Wrangler):** this repo's
+`wrangler.jsonc` names the Worker `ppt-guidance`, serves the `site/` folder
+as static assets, and routes `ppt.i-gymyouth.org` as a custom domain.
+Deploy / redeploy with:
+
+```
+npx wrangler deploy
+```
+
+(run from the repo root, logged into the IGYM Cloudflare account).
+
 ## Option A — GitHub Pages (workflow included)
 
 This repo already contains `.github/workflows/pages.yml` (publishes `site/`)
-and `site/CNAME` (`ppt.tdivyajyotis.in`).
+and `site/CNAME` (`ppt.i-gymyouth.org`).
 
 1. Push this repo to GitHub (default branch `main`).
 2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Repo **Settings → Pages → Custom domain**: `ppt.tdivyajyotis.in`
+3. Repo **Settings → Pages → Custom domain**: `ppt.i-gymyouth.org`
    (the CNAME file sets this too; verify DNS after the workflow runs).
 4. **DNS** at your registrar/DNS host — add:
-   - `ppt` **CNAME** → `<your-github-username>.github.io`
+   - `ppt` **CNAME** → `igymyouth.github.io`
 5. Wait for the "Deploy static site to GitHub Pages" workflow to go green,
-   then open https://ppt.tdivyajyotis.in
+   then open https://ppt.i-gymyouth.org
 
 ## Option B — Cloudflare Pages (no workflow needed)
 
@@ -26,8 +37,8 @@ and `site/CNAME` (`ppt.tdivyajyotis.in`).
    - Build command: *(leave empty)*
    - Build output directory: `site`
 3. Deploy. Then **Custom domains → Set up a custom domain**:
-   `ppt.tdivyajyotis.in` (Cloudflare adds the DNS record automatically if the
-   `tdivyajyotis.in` zone is on Cloudflare; otherwise add the CNAME it shows).
+   `ppt.i-gymyouth.org` (Cloudflare adds the DNS record automatically if the
+   `i-gymyouth.org` zone is on Cloudflare; otherwise add the CNAME it shows).
 4. HTTPS is automatic on both options.
 
 ## Local preview

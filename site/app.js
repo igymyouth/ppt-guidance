@@ -53,7 +53,6 @@
   document.getElementById("homeTitleImg").src = D.titleImg;
   document.getElementById("homeTalkTitle").textContent = D.titleLines[0];
   document.getElementById("homeByline").textContent = D.titleLines[1];
-  document.getElementById("footByline").textContent = D.titleLines[1];
   document.getElementById("howtoTitle").textContent = D.deck4TitleLines[0];
   document.getElementById("howtoByline").textContent = D.deck4TitleLines[1];
 

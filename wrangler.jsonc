@@ -3,7 +3,7 @@
   "name": "ppt-guidance",
   "compatibility_date": "2026-12-10",
   "routes": [
-    { "pattern": "ppt.tdivyajyotis.in", "custom_domain": true }
+    { "pattern": "ppt.i-gymyouth.org", "custom_domain": true }
   ],
   "observability": {
     "enabled": true
