@@ -9,10 +9,18 @@ folder as static assets, and routes `ppt.i-gymyouth.org` as a custom domain.
 `.github/workflows/deploy.yml` runs `wrangler deploy` on every push to `main`
 that touches `site/**` or `wrangler.jsonc` (or manually via *Run workflow*).
 
-One-time secret setup: create an account-scoped API token with the
-"Edit Cloudflare Workers" template (Cloudflare dashboard → My Profile →
-API Tokens → Create Token), then add it as the `CLOUDFLARE_API_TOKEN`
-repository secret, e.g. interactive prompt from the repo root:
+One-time secret setup: create a **custom** account API token (Cloudflare
+dashboard → Manage Account → API Tokens → Create Token → Custom token —
+not the "Edit Cloudflare Workers" template, which grants unneeded
+KV/R2/tail permissions) with only these permissions, scoped to the
+Igymyouth account / `i-gymyouth.org` zone respectively:
+
+- Account → Workers Scripts → Edit
+- Zone → Workers Routes → Read (zone `i-gymyouth.org`; lets Wrangler's
+  route-conflict check pass for the existing custom domain)
+
+Then add the token as the `CLOUDFLARE_API_TOKEN` repository secret, e.g.
+interactive prompt from the repo root:
 
 ```
 gh secret set CLOUDFLARE_API_TOKEN
